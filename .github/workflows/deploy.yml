@@ -1,0 +1,68 @@
+name: Deploy to S3
+
+# Build the SPA and publish it to the shared projects.samhenry.tech S3 bucket
+# (served by the shared CloudFront distribution). Deploys into a per-repo
+# subfolder so multiple projects share one bucket + distribution.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  AWS_REGION: ap-southeast-2
+  S3_BUCKET: projects.samhenry.tech
+  S3_FOLDER: ${{ github.event.repository.name }}
+
+# id-token: write lets the job assume the shared deploy role via GitHub OIDC.
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy SPA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::904581404707:role/deploy-role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Create S3 folder if it doesn't exist
+        run: aws s3api put-object --bucket "${{ env.S3_BUCKET }}" --key "${{ env.S3_FOLDER }}/" || true
+
+      - name: Upload to S3
+        run: aws s3 sync dist/ "s3://${{ env.S3_BUCKET }}/${{ env.S3_FOLDER }}/" --delete --region ${{ env.AWS_REGION }}
+
+      - name: Verify deployed SPA
+        run: |
+          aws s3api head-object \
+            --bucket "${{ env.S3_BUCKET }}" \
+            --key "${{ env.S3_FOLDER }}/index.html" >/dev/null
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.SAMHENRY_TECH_CLOUDFRONT_DISTRIBUTION_ID }} \
+            --paths "/*"
