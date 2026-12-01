@@ -51,7 +51,7 @@ export function NewHere() {
         <article className="wash-leaf">
           <p className="eyebrow leaf">Families</p>
           <h2 className="script">Bring the kids</h2>
-          <p>Crossway Kids runs during the 10am service, from babies to the end of primary school.</p>
+          <p>Kids runs during the 10am service, from babies to the end of primary school.</p>
           <Link className="link-arrow" to="/kids">
             Kids
           </Link>

@@ -49,7 +49,6 @@ export function Youth() {
             him or the campus team and we’ll help you land.
           </p>
           <p className="contact-links">
-            <a href={`mailto:${campus.youthEmail}`}>{campus.youthEmail}</a>
             <a href={`mailto:${campus.email}`}>{campus.email}</a>
             <a href={campus.youthInstagram} target="_blank" rel="noreferrer">
               Instagram · oak.youth

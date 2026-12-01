@@ -46,7 +46,7 @@ export function Header() {
       </nav>
       <div className="header-actions">
         <Link className="btn btn-small header-cta" to="/sundays">
-          Plan your visit
+          Come and join us
         </Link>
         <button
           ref={toggleRef}
@@ -74,8 +74,16 @@ export function Header() {
               Menu
             </p>
             <img src="/brand/logo-white.png" alt="" width={852} height={601} />
-            <button ref={closeRef} type="button" className="menu-close" onClick={() => setOpen(false)}>
-              Close
+            <button
+              ref={closeRef}
+              type="button"
+              className="menu-close"
+              aria-label="Close menu"
+              onClick={() => setOpen(false)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.7" />
+              </svg>
             </button>
           </div>
           <nav aria-label="Menu">
@@ -89,7 +97,7 @@ export function Header() {
             ))}
           </nav>
           <Link className="btn" to="/sundays">
-            Plan your visit
+            Come and join us
           </Link>
         </div>
       ) : null}

@@ -6,7 +6,7 @@ export function Sundays() {
   return (
     <>
       <PageIntro
-        eyebrow="Plan your visit"
+        eyebrow="Come and join us"
         title="Sundays"
         lede="Join us at 10am. We open the doors early for coffee, then gather to worship and hear the Bible taught. You don’t need to know anyone to belong here."
       />
@@ -25,7 +25,7 @@ export function Sundays() {
         <li>
           <p className="eyebrow">Kids</p>
           <strong className="script">All ages</strong>
-          <p>Crossway Kids runs during the service, babies to grade 6.</p>
+          <p>Kids runs during the service, babies to grade 6.</p>
         </li>
       </ul>
 
@@ -105,7 +105,7 @@ export function Sundays() {
         <details>
           <summary>Can I bring my children?</summary>
           <p>
-            Yes. Crossway Kids runs during the service for babies through grade 6.{" "}
+            Yes. Kids runs during the service for babies through grade 6.{" "}
             <Link to="/kids">See how kids works</Link>.
           </p>
         </details>

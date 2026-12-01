@@ -20,7 +20,7 @@ export function Story() {
           />
         </div>
         <div>
-          <p className="eyebrow">Campus pastors</p>
+          <p className="eyebrow">Pastors</p>
           <h2 className="script">Charlie and Jess Burke</h2>
           <p>
             Charlie and Jess, along with their three children, live and minister in Blacktown,
@@ -41,14 +41,6 @@ export function Story() {
           <p>Charlie and Jess planted Oak City in Blacktown, starting a church in the suburb they call home.</p>
         </li>
         <li>
-          <span>2023</span>
-          <h2>Crossway</h2>
-          <p>
-            Oak City formally became part of the Crossway family of churches, still gathered in
-            western Sydney and still led locally.
-          </p>
-        </li>
-        <li>
           <span>Now</span>
           <h2>Sunday at the school</h2>
           <p>
@@ -58,19 +50,6 @@ export function Story() {
         </li>
       </ol>
 
-      <section className="wrap prose-block single">
-        <div>
-          <h2>Part of a wider family</h2>
-          <p>
-            Crossway is a family of churches across Victoria and New South Wales. Oak City is
-            the Blacktown campus. We share a mission, and we keep a local team, a local
-            gathering, and a local address.
-          </p>
-          <a className="btn" href={campus.crossway} target="_blank" rel="noreferrer">
-            Visit Crossway
-          </a>
-        </div>
-      </section>
     </>
   );
 }

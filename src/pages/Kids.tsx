@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { PageIntro } from "../components/PageIntro";
-import { campus, photos } from "../site";
+import { photos } from "../site";
 
 export function Kids() {
   return (
@@ -8,7 +8,7 @@ export function Kids() {
       <PageIntro
         eyebrow="Children and families"
         title="Kids"
-        lede="Crossway Kids runs during every Sunday service. It’s a place for children to enjoy friendship and grow in faith, from preschool through to the end of primary school."
+        lede="Kids runs during every Sunday service. It’s a place for children to enjoy friendship and grow in faith, from preschool through to the end of primary school."
       />
 
       <figure className="feature wrap">
@@ -58,13 +58,9 @@ export function Kids() {
           <p className="eyebrow leaf">Child safety</p>
           <h2>Their safety comes first</h2>
           <p>
-            Oak City follows Crossway’s child safety commitment. The safety and wellbeing of
-            children and young people is everyone’s responsibility, and abuse is never
-            tolerated.
+            The safety and wellbeing of children and young people is everyone’s responsibility,
+            and abuse is never tolerated.
           </p>
-          <a href={campus.childSafety} target="_blank" rel="noreferrer">
-            Read the child safety commitment
-          </a>
         </aside>
       </section>
     </>

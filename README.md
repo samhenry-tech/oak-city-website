@@ -1,6 +1,6 @@
 # Oak City Church
 
-Static multi-page site for Oak City, the Blacktown campus of Crossway. It is a Vite + React single-page app with a real URL per page, built for the shared `projects.samhenry.tech` S3 bucket.
+Static multi-page site for Oak City Church in Blacktown. It is a Vite + React single-page app with a real URL per page, built for the shared `projects.samhenry.tech` S3 bucket.
 
 ## Develop
 
