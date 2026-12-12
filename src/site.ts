@@ -49,10 +49,10 @@ export function gatherings(): Gathering[] {
   return [
     {
       id: "worship",
-      title: "Worship",
+      title: "Service",
       when: "Sundays",
       detail:
-        "10am at Blacktown West Public School. Coffee from 9:40am. Kids runs during the service, for babies through grade 6.",
+        "10am at Blacktown West Public School. Coffee from 9:40am. Kids runs during the service, for toddlers through Year 6.",
       href: "/sundays",
     },
     {
@@ -68,6 +68,13 @@ export function gatherings(): Gathering[] {
       when: "School term",
       detail: "Weekly, 6:30–8:15pm in the Community Room at Westpoint, Blacktown.",
       href: "/youth",
+    },
+    {
+      id: "lifegroups",
+      title: "LifeGroups",
+      when: "Through the week",
+      detail: "Small groups across the week. Reach out if you’d like to join one.",
+      href: "/whats-on#lifegroups",
     },
   ];
 }

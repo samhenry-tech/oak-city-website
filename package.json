@@ -6,14 +6,20 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/spa-fallback.mjs",
-    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "format": "biome format --write .",
+    "format:check": "biome format ."
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-router-dom": "^7.9.4"
+    "react-icons": "^5.7.0",
+    "react-router-dom": "^7.9.4",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.2",

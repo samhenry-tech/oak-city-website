@@ -1,122 +1,162 @@
+import { LuChevronDown } from "react-icons/lu";
 import { Link } from "react-router-dom";
+import { Container } from "../components/Container";
+import { Facts } from "../components/Facts";
+import { FirstScreen } from "../components/FirstScreen";
+import { MapEmbed } from "../components/MapEmbed";
 import { PageIntro } from "../components/PageIntro";
 import { campus, photos } from "../site";
+import { btn, eyebrow, heading, script, textLink } from "../ui";
+
+const questions = [
+  {
+    q: "Which service should I come to?",
+    a: "There’s one gathering: Sunday at 10am. Coffee starts at 9:40.",
+  },
+  {
+    q: "What happens during the service?",
+    a: "Sung worship, a welcome, and a talk from the Bible. It’s relaxed, and you’re free to take part at your own pace.",
+  },
+  {
+    q: "Can I bring my children?",
+    a: "kids",
+  },
+  {
+    q: "Where do I park?",
+    a: "The school is on Lancaster Street, Blacktown. Use the map above and follow local parking signs around the school on Sundays.",
+  },
+];
+
+const copy =
+  "flex min-h-[calc(100svh-var(--header-h))] flex-col justify-center px-5 py-12 md:min-h-0 md:py-16 md:pr-12 md:pl-[max(1.25rem,calc((100vw-1120px)/2))]";
 
 export function Sundays() {
   return (
     <>
-      <PageIntro
-        eyebrow="Come and join us"
-        title="Sundays"
-        lede="Join us at 10am. We open the doors early for coffee, then gather to worship and hear the Bible taught. You don’t need to know anyone to belong here."
-      />
-
-      <ul className="facts wrap">
-        <li>
-          <p className="eyebrow">When</p>
-          <strong className="script">10am</strong>
-          <p>Coffee from 9:40am, every Sunday.</p>
-        </li>
-        <li>
-          <p className="eyebrow">Where</p>
-          <strong className="script">Blacktown</strong>
-          <p>Blacktown West Public School, Lancaster Street.</p>
-        </li>
-        <li>
-          <p className="eyebrow">Kids</p>
-          <strong className="script">All ages</strong>
-          <p>Kids runs during the service, babies to grade 6.</p>
-        </li>
-      </ul>
-
-      <figure className="feature wrap">
-        <img
-          src={photos.worship}
-          alt="People standing and singing together in the Oak City Sunday gathering"
-          width={1920}
-          height={1080}
-        />
-      </figure>
-
-      <section className="wrap prose-block">
-        <div>
-          <h2>What to expect</h2>
-          <p>
-            Sundays are straightforward. There is contemporary worship, a welcome, and a talk
-            from the Bible. Take part at your own pace.
-          </p>
-          <p>
-            Arrive around 9:40 if you’d like a coffee and a conversation before we start. If
-            you slip in at 10, that’s fine too. Stay afterwards — it’s the easiest way to meet
-            someone.
-          </p>
-        </div>
-        <div>
-          <h2>Good to know</h2>
-          <p>
-            Bring the kids; they’ll be looked after during the service. If you want a heads-up
-            before you walk in, email us and we’ll look out for you.
-          </p>
-          <p>
-            <a href={`mailto:${campus.email}`}>{campus.email}</a>
-          </p>
-          <Link className="btn" to="/new">
+      <FirstScreen className="md:grid md:grid-cols-2">
+        <div className={copy}>
+          <PageIntro
+            bare
+            eyebrow="Come and join us"
+            title="Sundays"
+            lede="Join us at 10am. We open the doors early for coffee, then gather to worship and hear the Bible taught."
+          />
+          <Link className={`${btn} mt-8`} to="/new">
             I’m new
           </Link>
         </div>
-      </section>
+        <figure className="relative h-[72vh] md:h-auto">
+          <img
+            src={photos.worship}
+            alt="People standing and singing together in the Oak City Sunday gathering"
+            width={1920}
+            height={1080}
+            className="absolute inset-0 size-full object-cover"
+          />
+        </figure>
+      </FirstScreen>
 
-      <section className="wrap visit-grid">
-        <div>
-          <p className="eyebrow">Getting here</p>
-          <h2 className="script">Find us</h2>
-          <p>
-            Blacktown West Public School
-            <br />
-            Lancaster Street, Blacktown NSW
-          </p>
-          <a className="btn" href={campus.maps} target="_blank" rel="noreferrer">
-            Get directions
-          </a>
+      <Facts
+        className="py-16 md:py-24"
+        items={[
+          { label: "When", value: "10am", detail: "Coffee from 9:40am, every Sunday." },
+          {
+            label: "Where",
+            value: "Blacktown",
+            detail: "Blacktown West Public School, Lancaster Street.",
+          },
+          {
+            label: "Kids",
+            value: "All ages",
+            detail: "Kids runs during the service, toddlers to Year 6.",
+          },
+        ]}
+      />
+
+      <Container className="pb-16 md:pb-24">
+        <div className="grid items-start gap-10 md:grid-cols-2 md:gap-16">
+          <div>
+            <h2 className={`${heading} mb-4`}>What to expect</h2>
+            <div className="space-y-4">
+              <p>
+                Sundays are straightforward. There is contemporary worship, a welcome, and a talk
+                from the Bible. Take part at your own pace.
+              </p>
+              <p>
+                Arrive around 9:40 if you’d like a coffee and a conversation before we start. If you
+                slip in at 10, that’s fine too. Stay afterwards — it’s the easiest way to meet
+                someone.
+              </p>
+            </div>
+          </div>
+          <div>
+            <h2 className={`${heading} mb-4`}>Good to know</h2>
+            <div className="space-y-4">
+              <p>
+                Bring the kids; they’ll be looked after during the service. If you want a heads-up
+                before you walk in, email us and we’ll look out for you.
+              </p>
+              <p>
+                <a className={textLink} href={`mailto:${campus.email}`}>
+                  {campus.email}
+                </a>
+              </p>
+            </div>
+            <Link className={`${btn} mt-6`} to="/new">
+              I’m new
+            </Link>
+          </div>
         </div>
-        <div className="map-frame">
-          <iframe
+      </Container>
+
+      <Container className="pb-16 md:pb-24">
+        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
+          <div>
+            <p className={eyebrow}>Getting here</p>
+            <h2 className={`${script} mt-3 text-[clamp(3.2rem,6vw,5rem)]`}>Find us</h2>
+            <p className="mt-4 mb-6">
+              Blacktown West Public School
+              <br />
+              Lancaster Street, Blacktown NSW
+            </p>
+            <a className={btn} href={campus.maps} target="_blank" rel="noreferrer">
+              Get directions
+            </a>
+          </div>
+          <MapEmbed
             title="Map showing Oak City at Blacktown West Public School"
             src={campus.mapEmbed}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
-      </section>
+      </Container>
 
-      <section className="wrap faq">
-        <h2 className="script">Questions</h2>
-        <details>
-          <summary>Which service should I come to?</summary>
-          <p>There’s one gathering: Sunday at 10am. Coffee starts at 9:40.</p>
-        </details>
-        <details>
-          <summary>What happens during the service?</summary>
-          <p>
-            Sung worship, a welcome, and a talk from the Bible. It’s relaxed, and you’re free
-            to take part at your own pace.
-          </p>
-        </details>
-        <details>
-          <summary>Can I bring my children?</summary>
-          <p>
-            Yes. Kids runs during the service for babies through grade 6.{" "}
-            <Link to="/kids">See how kids works</Link>.
-          </p>
-        </details>
-        <details>
-          <summary>Where do I park?</summary>
-          <p>
-            The school is on Lancaster Street, Blacktown. Use the map above and follow local
-            parking signs around the school on Sundays.
-          </p>
-        </details>
-      </section>
+      <Container className="pb-16 md:pb-24">
+        <h2 className={`${script} mb-2 text-[clamp(3.2rem,6vw,5rem)]`}>Questions</h2>
+        {questions.map((item) => (
+          <details key={item.q} className="group border-t border-line py-4 last:border-b">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[1.08rem] font-semibold [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <LuChevronDown
+                className="size-5 shrink-0 text-oak transition-transform duration-150 group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <p className="mt-3 max-w-3xl text-ink-soft">
+              {item.a === "kids" ? (
+                <>
+                  Yes. Kids runs during the service for toddlers through Year 6.{" "}
+                  <Link className={textLink} to="/kids">
+                    See how kids works
+                  </Link>
+                  .
+                </>
+              ) : (
+                item.a
+              )}
+            </p>
+          </details>
+        ))}
+      </Container>
     </>
   );
 }

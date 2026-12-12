@@ -36,4 +36,9 @@ Pushes to `main` run `.github/workflows/deploy.yml`, the same S3 upload used by 
 - role `arn:aws:iam::904581404707:role/deploy-role`
 - CloudFront invalidation via `SAMHENRY_TECH_CLOUDFRONT_DISTRIBUTION_ID`
 
+**Prerequisites for a green deploy**
+
+1. **IAM** — `deploy-role` trust must allow this repo’s OIDC `sub`. Repositories created after 15 July 2026 send an ID-based subject (`repo:samhenry-tech@256795958/oak-city-website@1477082887:…`), which does **not** match `repo:samhenry-tech/*`. Add `repo:samhenry-tech@256795958/*` under `StringLike` on `token.actions.githubusercontent.com:sub` (or a dedicated pattern for this repo).
+2. **GitHub** — grant the org secret `SAMHENRY_TECH_CLOUDFRONT_DISTRIBUTION_ID` to this repository (the repo has no repo-level secrets).
+
 The built app expects to be served from the host root (for example `https://oak-city-website.samhenry.tech/`), matching the other projects that map a hostname onto the repo folder.
