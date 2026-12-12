@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SiFacebook, SiInstagram } from "react-icons/si";
+import { SiFacebook, SiInstagram, SiYoutube } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { ArrowLink } from "../components/ArrowLink";
 import { Container } from "../components/Container";
@@ -68,6 +68,15 @@ export function Home() {
                     <span className="sr-only">Facebook</span>
                     <SiFacebook className="size-5" aria-hidden />
                   </a>
+                  <a
+                    href={campus.youtube}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="grid size-10 place-items-center text-white hover:text-oak-light"
+                  >
+                    <span className="sr-only">YouTube</span>
+                    <SiYoutube className="size-5" aria-hidden />
+                  </a>
                 </nav>
               </div>
               <nav className="mt-3 flex items-center gap-1 md:hidden" aria-label="Social">
@@ -88,6 +97,15 @@ export function Home() {
                 >
                   <span className="sr-only">Facebook</span>
                   <SiFacebook className="size-5" aria-hidden />
+                </a>
+                <a
+                  href={campus.youtube}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="grid size-10 place-items-center text-white hover:text-oak-light"
+                >
+                  <span className="sr-only">YouTube</span>
+                  <SiYoutube className="size-5" aria-hidden />
                 </a>
               </nav>
             </Container>

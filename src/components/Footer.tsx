@@ -1,5 +1,5 @@
 import { LuMapPin } from "react-icons/lu";
-import { SiFacebook, SiInstagram } from "react-icons/si";
+import { SiFacebook, SiInstagram, SiYoutube } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { campus, nav } from "../site";
 import { Container } from "./Container";
@@ -52,6 +52,12 @@ export function Footer() {
               <a className={item} href={campus.facebook} target="_blank" rel="noreferrer">
                 <SiFacebook className="size-4 shrink-0" aria-hidden />
                 Facebook
+              </a>
+            </li>
+            <li>
+              <a className={item} href={campus.youtube} target="_blank" rel="noreferrer">
+                <SiYoutube className="size-4 shrink-0" aria-hidden />
+                YouTube
               </a>
             </li>
           </ul>

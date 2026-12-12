@@ -18,6 +18,7 @@ export const campus = {
   },
   facebook: "https://www.facebook.com/oakcitychurch",
   instagram: "https://www.instagram.com/crosswayoakcity/",
+  youtube: "https://www.youtube.com/@oakcitychurch",
   youthInstagram: "https://www.instagram.com/oak.youth",
 } as const;
 
