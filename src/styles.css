@@ -31,12 +31,12 @@
 }
 
 :root {
-  --header-h: 5.25rem;
+  --header-h: 4.25rem;
 }
 
 @media (min-width: 1081px) {
   :root {
-    --header-h: 6.5rem;
+    --header-h: 5.5rem;
   }
 }
 

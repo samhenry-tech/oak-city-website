@@ -48,8 +48,8 @@ export function Youth() {
         </div>
         <figure className="relative h-[72vh] md:h-auto">
           <img
-            src={photos.youth}
-            alt="Oak City youth grouped together on a coastal lookout"
+            src={photos.handsRaised}
+            alt="People in the Oak City gathering with their hands raised in worship"
             width={1600}
             height={900}
             className="absolute inset-0 size-full object-cover object-[center_40%]"
@@ -59,12 +59,13 @@ export function Youth() {
 
       <Container className="py-16 md:py-24">
         <div className="grid items-center gap-10 md:grid-cols-[minmax(220px,320px)_minmax(0,1fr)] md:gap-16">
-          <div
-            className="grid aspect-square max-w-80 place-items-center bg-[radial-gradient(circle_at_20%_80%,rgba(107,183,98,0.35),transparent_42%),var(--color-ink)] text-oak-light"
-            aria-hidden="true"
-          >
-            <span className={`${script} text-[clamp(3.5rem,6vw,5rem)]`}>Youth</span>
-          </div>
+          <img
+            src={photos.armAround}
+            alt="Two people standing together during the Oak City gathering"
+            width={1280}
+            height={854}
+            className="aspect-square w-full max-w-80 object-cover object-[center_30%]"
+          />
           <div>
             <p className={eyebrow}>Youth pastor</p>
             <h2 className={`${script} mt-3 text-[clamp(3rem,5vw,4.5rem)]`}>Jordan Wass</h2>

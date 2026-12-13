@@ -3,7 +3,7 @@ import { Container } from "../components/Container";
 import { Events } from "../components/Events";
 import { FirstScreen } from "../components/FirstScreen";
 import { PageIntro } from "../components/PageIntro";
-import { campus } from "../site";
+import { campus, photos } from "../site";
 import { headingSm } from "../ui";
 
 export function WhatsOn() {
@@ -25,20 +25,6 @@ export function WhatsOn() {
 
       <Container className="py-16 md:py-24">
         <div className="grid items-stretch gap-8 desk:grid-cols-3">
-          <article
-            id="pub-carols"
-            className="flex scroll-mt-[calc(var(--header-h)+1rem)] flex-col border-t-2 border-ink pt-4"
-          >
-            <h2 className={`${headingSm} mb-3`}>Pub carols</h2>
-            <p className="flex-1 text-ink-soft">
-              Sunday 6 December, 3pm at Blacktown Tavern, 81 Kildare Road. An afternoon of Christmas
-              carols and good company. Bring family, neighbours, and mates — regulars, and anyone
-              who just wants to sing.
-            </p>
-            <ArrowLink href={campus.tavern.maps} className="mt-5">
-              Open in Google Maps
-            </ArrowLink>
-          </article>
           <article
             id="worship-note"
             className="flex scroll-mt-[calc(var(--header-h)+1rem)] flex-col border-t-2 border-ink pt-4"

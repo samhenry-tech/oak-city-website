@@ -45,8 +45,8 @@ export function Kids() {
         </div>
         <figure className="relative h-[72vh] md:h-auto">
           <img
-            src={photos.kids}
-            alt="Children gathered on the floor, looking at cards and books together"
+            src={photos.holdingHands}
+            alt="An adult holding a child's hand during the Oak City gathering"
             width={1800}
             height={1013}
             className="absolute inset-0 size-full object-cover"

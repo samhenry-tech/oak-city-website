@@ -2,7 +2,7 @@ import { ArrowLink } from "../components/ArrowLink";
 import { Container } from "../components/Container";
 import { FirstScreen } from "../components/FirstScreen";
 import { PageIntro } from "../components/PageIntro";
-import { campus } from "../site";
+import { campus, photos } from "../site";
 import { btn, eyebrow, headingSm, script } from "../ui";
 
 const steps = [
@@ -53,12 +53,12 @@ const paths = [
 export function NewHere() {
   return (
     <>
-      <FirstScreen className="flex flex-col justify-center py-10">
+      <FirstScreen className="flex flex-col justify-center py-10 gap-10 md:gap-15">
         <Container>
           <PageIntro
             bare
             eyebrow="New here"
-            title="There’s room"
+            title="Welcome"
             lede="No matter where you are on the journey, you’re welcome at Oak City. You don’t have to have it figured out."
           />
           <ol className="mt-6 grid list-none gap-4 p-0 md:mt-10 md:grid-cols-3 md:gap-8">
@@ -71,25 +71,24 @@ export function NewHere() {
             ))}
           </ol>
         </Container>
+        <Container className="">
+          <div className="grid items-stretch gap-4 desk:grid-cols-3">
+            {paths.map((path) => (
+              <article
+                key={path.to}
+                className={`flex h-full flex-col p-6 ${path.leaf ? "bg-leaf-wash" : "bg-cream"}`}
+              >
+                <p className={`${eyebrow} ${path.leaf ? "text-leaf-deep" : ""}`}>{path.kicker}</p>
+                <h2 className={`${script} mt-3 text-[clamp(2.4rem,4vw,3.2rem)]`}>{path.title}</h2>
+                <p className="mt-3 flex-1 text-ink-soft">{path.text}</p>
+                <ArrowLink to={path.to} className="mt-6">
+                  {path.action}
+                </ArrowLink>
+              </article>
+            ))}
+          </div>
+        </Container>
       </FirstScreen>
-
-      <Container className="py-16 md:py-24">
-        <div className="grid items-stretch gap-4 desk:grid-cols-3">
-          {paths.map((path) => (
-            <article
-              key={path.to}
-              className={`flex h-full flex-col p-6 ${path.leaf ? "bg-leaf-wash" : "bg-cream"}`}
-            >
-              <p className={`${eyebrow} ${path.leaf ? "text-leaf-deep" : ""}`}>{path.kicker}</p>
-              <h2 className={`${script} mt-3 text-[clamp(2.4rem,4vw,3.2rem)]`}>{path.title}</h2>
-              <p className="mt-3 flex-1 text-ink-soft">{path.text}</p>
-              <ArrowLink to={path.to} className="mt-6">
-                {path.action}
-              </ArrowLink>
-            </article>
-          ))}
-        </div>
-      </Container>
 
       <Container className="pb-16 md:pb-24">
         <div className="flex flex-col items-start justify-between gap-8 bg-ink p-6 text-white md:flex-row md:items-center md:p-10">

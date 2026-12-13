@@ -4,18 +4,6 @@ export const campus = {
   maps: "https://maps.app.goo.gl/MofbdFJQPPzdeAq79",
   mapEmbed:
     "https://maps.google.com/maps?q=Blacktown%20West%20Public%20School%20Lancaster%20Street%20Blacktown&z=16&output=embed",
-  tavern: {
-    name: "Blacktown Tavern",
-    address: "81 Kildare Road, Blacktown NSW",
-    maps: "https://www.google.com/maps/search/?api=1&query=Blacktown+Tavern+81+Kildare+Road+Blacktown",
-    mapEmbed:
-      "https://maps.google.com/maps?q=Blacktown%20Tavern%2081%20Kildare%20Road%20Blacktown&z=16&output=embed",
-  },
-  carols: {
-    when: "Sunday 6 December",
-    time: "3pm",
-    instagram: "https://www.instagram.com/p/DgHXlUqjMe0/",
-  },
   facebook: "https://www.facebook.com/oakcitychurch",
   instagram: "https://www.instagram.com/crosswayoakcity/",
   youtube: "https://www.youtube.com/@oakcitychurch",
@@ -32,10 +20,20 @@ export const nav = [
 ] as const;
 
 export const photos = {
-  worship: "/photos/worship.jpg",
+  congregation: "/photos/congregation.jpg",
   youth: "/photos/youth.jpg",
   kids: "/photos/kids.jpg",
   pastors: "/photos/pastors.jpg",
+  hall: "/photos/hall.jpg",
+  band: "/photos/band.jpg",
+  holdingHands: "/photos/holding-hands.jpg",
+  handsRaised: "/photos/hands-raised.jpg",
+  conversation: "/photos/conversation.jpg",
+  welcome: "/photos/welcome.jpg",
+  imNew: "/photos/im-new.jpg",
+  worshipTeam: "/photos/worship-team.jpg",
+  armAround: "/photos/arm-around.jpg",
+  gathered: "/photos/gathered.jpg",
 } as const;
 
 export type Gathering = {
@@ -55,13 +53,6 @@ export function gatherings(): Gathering[] {
       detail:
         "10am at Blacktown West Public School. Coffee from 9:40am. Kids runs during the service, for toddlers through Year 6.",
       href: "/sundays",
-    },
-    {
-      id: "carols",
-      title: "Pub carols",
-      when: "Sunday 6 December",
-      detail: "3pm at Blacktown Tavern, 81 Kildare Road.",
-      href: "/#carols",
     },
     {
       id: "youth",

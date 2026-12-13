@@ -47,11 +47,11 @@ export function Sundays() {
         </div>
         <figure className="relative h-[72vh] md:h-auto">
           <img
-            src={photos.worship}
-            alt="People standing and singing together in the Oak City Sunday gathering"
-            width={1920}
-            height={1080}
-            className="absolute inset-0 size-full object-cover"
+            src={photos.handsRaised}
+            alt="People in the Oak City gathering with their hands raised in worship"
+            width={683}
+            height={1024}
+            className="absolute inset-0 size-full object-cover object-[center_40%]"
           />
         </figure>
       </FirstScreen>

@@ -13,7 +13,7 @@ const chapters = [
   {
     when: "Now",
     title: "Sunday at the school",
-    text: "We meet at Blacktown West Public School — coffee at 9:40, church at 10 — with kids, youth, and a community that keeps making room.",
+    text: "We meet at Blacktown West Public School — coffee at 9:40, church at 10 — with kids, youth, and a community that keeps growing.",
   },
 ];
 
@@ -23,7 +23,7 @@ const copy =
 export function Story() {
   return (
     <>
-      <FirstScreen className="md:grid md:grid-cols-[minmax(240px,380px)_minmax(0,1fr)] md:items-center">
+      <section className="md:grid md:grid-cols-[minmax(240px,380px)_minmax(0,1fr)] md:items-center">
         <div className={copy}>
           <PageIntro
             bare
@@ -36,16 +36,16 @@ export function Story() {
           <div className="w-full bg-cream p-3 shadow-[14px_14px_0_var(--color-oak)]">
             <img
               src={photos.pastors}
-              alt="Charlie and Jess Burke smiling outdoors"
+              alt="Charlie and Jess Burke, Oak City pastors"
               width={400}
               height={520}
               className="aspect-[4/5] w-full object-cover object-top"
             />
           </div>
         </figure>
-      </FirstScreen>
+      </section>
 
-      <Container className="py-16 md:py-24">
+      <Container className="py-10 md:py-12">
         <div className="max-w-prose space-y-4">
           <p className={eyebrow}>Pastors</p>
           <h2 className={`${script} text-[clamp(3rem,5vw,4.5rem)]`}>Charlie and Jess Burke</h2>

@@ -57,7 +57,7 @@ export function Header() {
             alt="Oak City Church"
             width={868}
             height={613}
-            className="h-14 w-auto desk:h-[4.75rem]"
+            className="h-14 w-auto desk:h-[4.25rem]"
           />
         </Link>
         <nav
