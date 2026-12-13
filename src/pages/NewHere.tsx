@@ -2,7 +2,7 @@ import { ArrowLink } from "../components/ArrowLink";
 import { Container } from "../components/Container";
 import { FirstScreen } from "../components/FirstScreen";
 import { PageIntro } from "../components/PageIntro";
-import { campus, photos } from "../site";
+import { campus } from "../site";
 import { btn, eyebrow, headingSm, script } from "../ui";
 
 const steps = [

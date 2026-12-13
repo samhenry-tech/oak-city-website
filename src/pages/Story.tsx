@@ -1,5 +1,4 @@
 import { Container } from "../components/Container";
-import { FirstScreen } from "../components/FirstScreen";
 import { PageIntro } from "../components/PageIntro";
 import { campus, photos } from "../site";
 import { eyebrow, headingSm, script, textLink } from "../ui";

@@ -3,7 +3,7 @@ import { Container } from "../components/Container";
 import { Events } from "../components/Events";
 import { FirstScreen } from "../components/FirstScreen";
 import { PageIntro } from "../components/PageIntro";
-import { campus, photos } from "../site";
+import { campus } from "../site";
 import { headingSm } from "../ui";
 
 export function WhatsOn() {
