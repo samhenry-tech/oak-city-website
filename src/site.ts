@@ -5,7 +5,7 @@ export const campus = {
   mapEmbed:
     "https://maps.google.com/maps?q=Blacktown%20West%20Public%20School%20Lancaster%20Street%20Blacktown&z=16&output=embed",
   facebook: "https://www.facebook.com/oakcitychurch",
-  instagram: "https://www.instagram.com/crosswayoakcity/",
+  instagram: "https://www.instagram.com/oakcitychurchblacktown/",
   youtube: "https://www.youtube.com/@oakcitychurch",
   youthInstagram: "https://www.instagram.com/oak.youth",
 } as const;
