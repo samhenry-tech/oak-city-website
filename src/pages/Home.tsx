@@ -154,7 +154,12 @@ export function Home() {
               For families
             </Link>
           </SplitContent>
-          <HeroTitleImage to="/kids" src={photos.kids} title="Kids" position="center center" />
+          <HeroTitleImage
+            to="/kids"
+            src={photos.holdingHands}
+            title="Kids"
+            position="center center"
+          />
         </RightLeftSplit>
 
         <Container className="pb-16 md:pb-20">
